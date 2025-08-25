@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Forest/nature dark theme colors */
+  --background: #0d240d;
+  --foreground: #dcf2dc;
+  --accent: #22c55e;
+  --accent-foreground: #0d240d;
+  --muted: #1e431e;
+  --muted-foreground: #bce5bc;
 }
 
 @theme inline {
@@ -12,15 +17,69 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Global styles for the forest theme */
+body {
+  background: linear-gradient(135deg, #0d240d, #1e431e, #256425);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e431e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #22c55e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4ade80;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(34, 197, 94, 0.3);
+  color: #dcf2dc;
+}
+
+/* Focus ring with forest theme */
+:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 2px;
+}
+
+/* Animated background particles effect */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  33% { transform: translateY(-10px) translateX(5px) rotate(120deg); }
+  66% { transform: translateY(5px) translateX(-5px) rotate(240deg); }
+}
+
+/* Add subtle texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(134, 239, 172, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(22, 163, 74, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
 }
